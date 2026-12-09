@@ -48,21 +48,25 @@ return [
 
     'modals' => [
         'archived_number' => 'Pedido archivado :number',
-        'archived_notice' => '¿Estás seguro de que deseas archivar este pedido? Esta acción cambiará los ingresos que has obtenido hasta ahora en tu tienda.',
+        'archived_notice' => 'El pedido se archivará. Un pago aún no cobrado se libera, y los artículos aún no enviados o devueltos vuelven al stock. Un pedido aún no cancelado, sin ningún artículo entregado ni devuelto, se cancela primero. Esta acción no se puede deshacer.',
         'capture_heading' => 'Capturar pago del pedido :number',
         'capture_notice' => 'Se cobrará al cliente el monto autorizado. Esta acción no se puede deshacer.',
         'cancel_heading' => 'Cancelar el pedido :number',
-        'cancel_notice' => 'El pedido se cancelará y sus artículos volverán al stock. No se emite ningún reembolso, reembolse al cliente por separado si es necesario. Esta acción no se puede deshacer.',
+        'cancel_notice' => 'El pedido se cancelará y sus artículos aún no enviados volverán al stock. No se emite ningún reembolso, reembolse al cliente por separado si es necesario. Esta acción no se puede deshacer.',
         'processing_heading' => 'Procesar el pedido :number',
         'processing_notice' => 'El pedido pasará a procesamiento para prepararse para el envío.',
         'paid_heading' => 'Marcar el pedido :number como pagado',
         'paid_notice' => 'El pago se registrará como recibido y un pedido nuevo pasará a procesamiento. Confirme solo si ha cobrado el pago fuera de Shopper.',
         'complete_heading' => 'Completar el pedido :number',
         'complete_notice' => 'El pedido se marcará como completado.',
+        'refund_heading' => 'Reembolsar el pedido :number',
+        'refund_notice' => 'El importe se devuelve al cliente mediante el método de pago del pedido. Un pago manual se registra como reembolsado y debe devolverse fuera de Shopper. Esta acción no se puede deshacer.',
     ],
 
     'shipment' => [
         'detail_title' => 'Detalle del envío',
+        'empty' => 'Aún no hay envíos',
+        'empty_description' => 'Los envíos aparecen aquí cuando los pedidos se empaquetan y se entregan a un transportista.',
         'shipping_from' => 'Remitente',
         'shipping_to' => 'Destinatario',
         'timeline' => 'Seguimiento del envío',
@@ -74,6 +78,19 @@ return [
         'occurred_at' => 'Fecha',
         'event_added' => 'El evento de seguimiento ha sido agregado.',
         'no_events' => 'Aún no hay eventos de seguimiento.',
+    ],
+
+    'refund' => [
+        'refundable' => 'Reembolsable: :refundable de :captured cobrados.',
+        'reason' => 'Motivo',
+        'reasons' => [
+            'requested_by_customer' => 'Solicitado por el cliente',
+            'duplicate' => 'Duplicado',
+            'fraudulent' => 'Fraudulento',
+        ],
+        'refunded' => 'Reembolsado',
+        'pending' => 'Pendiente',
+        'net_collected' => 'Neto cobrado',
     ],
 
     'abandoned_carts' => [
@@ -90,14 +107,22 @@ return [
     ],
 
     'notifications' => [
+        'shipment_empty' => 'Estos artículos ya están en otro envío. Actualiza el pedido e inténtalo de nuevo.',
         'archived' => '¡El pedido se ha archivado exitosamente!',
         'cancelled' => '¡El pedido se ha cancelado exitosamente!',
+        'cancel_refused' => 'El pedido no se ha cancelado: es posible que su pago se haya cobrado o que su estado haya cambiado. Actualiza el pedido para ver en qué punto está.',
+        'cancel_unavailable' => 'No se puede contactar con el proveedor de pago, así que el pedido no se ha cancelado. Inténtalo de nuevo en unos minutos.',
+        'archive_refused' => 'El pedido no se ha archivado: es posible que su pago se haya cobrado o que su estado haya cambiado. Actualiza el pedido para ver en qué punto está.',
+        'archive_unavailable' => 'No se puede contactar con el proveedor de pago, así que el pedido no se ha archivado. Inténtalo de nuevo en unos minutos.',
         'note_added' => 'Tu nota se ha añadido a este pedido.',
         'processing' => '¡El pedido está siendo procesado!',
         'paid' => '¡El pedido está marcado como pagado!',
         'captured' => '¡El pago se ha capturado exitosamente!',
         'capture_failed' => 'Error al capturar el pago.',
         'capture_no_reference' => 'No se encontró referencia de pago para este pedido.',
+        'refunded' => '¡El reembolso se ha realizado exitosamente!',
+        'refund_pending' => 'El reembolso está pendiente en el proveedor de pago.',
+        'refund_failed' => 'No se pudo reembolsar el pago.',
         'completed' => '¡El pedido está marcado como completado!',
         'shipment_created' => '¡El envío se ha creado exitosamente!',
         'shipment_delivered' => '¡El envío ha sido marcado como entregado!',

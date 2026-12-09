@@ -3,7 +3,7 @@
         <div class="px-4">
             <div class="flex items-start justify-between">
                 <h2 class="font-heading text-sh-fg text-2xl font-bold">
-                    {{ $review->reviewrateable->name }}
+                    {{ $review->reviewrateable?->name }}
                 </h2>
                 <x-livewire-slide-over::close-icon />
             </div>
@@ -17,20 +17,17 @@
                     <dl class="divide-sh-border divide-y">
                         <div class="space-y-1 py-4 sm:grid sm:grid-cols-3 sm:gap-4 sm:py-5">
                             <dt class="text-sh-fg-muted text-sm font-medium">
-                                {{ __('shopper::pages/products.single') }}
+                                {{ __('shopper::words.product') }}
                             </dt>
                             <dd class="text-sh-fg flex flex-col text-sm sm:col-span-2 sm:mt-0">
                                 <span class="grow">
-                                    {{ $review->reviewrateable->name }}
+                                    {{ $review->reviewrateable?->name }}
                                 </span>
-                                <p class="text-sh-fg-muted mt-1 flex items-center space-x-4 text-sm">
-                                    @if ($review->reviewrateable->sku)
-                                        <span>
-                                            {{ $review->reviewrateable->sku }}
-                                            -
-                                        </span>
-                                    @endif
-                                </p>
+                                @if ($review->reviewrateable?->sku)
+                                    <span class="text-sh-fg-muted mt-1">
+                                        {{ $review->reviewrateable->sku }}
+                                    </span>
+                                @endif
                             </dd>
                         </div>
                         <div class="space-y-1 py-4 sm:grid sm:grid-cols-3 sm:gap-4 sm:py-5">
@@ -112,13 +109,21 @@
         </div>
     </div>
 
-    <div class="border-sh-border flex shrink-0 flex-wrap items-center justify-end gap-2 border-t px-4 py-4">
-        {{ $this->markAsSpamAction }}
+    @if ($this->markAsSpamAction->isVisible() || $this->approveAction->isVisible() || $this->rejectAction->isVisible())
+        <div class="border-sh-border flex shrink-0 flex-wrap items-center justify-end gap-2 border-t px-4 py-4">
+            @if ($this->markAsSpamAction->isVisible())
+                {{ $this->markAsSpamAction }}
+            @endif
 
-        @if ($review->approved)
-            {{ $this->rejectAction }}
-        @else
-            {{ $this->approveAction }}
-        @endif
-    </div>
+            @if ($review->approved)
+                @if ($this->rejectAction->isVisible())
+                    {{ $this->rejectAction }}
+                @endif
+            @else
+                @if ($this->approveAction->isVisible())
+                    {{ $this->approveAction }}
+                @endif
+            @endif
+        </div>
+    @endif
 </x-shopper::slideover-card>

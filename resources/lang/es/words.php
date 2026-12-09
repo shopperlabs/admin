@@ -62,7 +62,6 @@ return [
     'previous_order' => 'Pedido anterior',
     'next_order' => 'Pedido siguiente',
     'event' => 'Evento',
-    'adjustment' => 'Ajuste',
     'is_enabled' => 'Habilitado',
     'is_disabled' => 'Deshabilitado',
 
@@ -75,6 +74,7 @@ return [
     'male' => 'Masculino',
     'female' => 'Femenino',
     'not_defined' => 'No definido',
+    'unknown' => 'Desconocido',
     'unlimited' => 'Ilimitado',
     'used' => 'usado',
     'once_per_user' => 'Una vez por usuario',

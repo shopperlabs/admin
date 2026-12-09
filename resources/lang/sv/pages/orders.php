@@ -48,17 +48,19 @@ return [
 
     'modals' => [
         'archived_number' => 'Arkiverad order :number',
-        'archived_notice' => 'Är du säker på att du vill arkivera denna order? Denna åtgärd kommer inte att påverka intäkter som hittills intjänats i din butik.',
+        'archived_notice' => 'Ordern arkiveras. En betalning som ännu inte debiterats släpps, och artiklar som ännu inte skickats eller som returnerats återförs till lagret. En order som inte är avbruten och där ingen artikel har levererats eller returnerats avbryts först. Denna åtgärd kan inte ångras.',
         'capture_heading' => 'Bokför betalning för order :number',
         'capture_notice' => 'Detta kommer att debitera kunden det auktoriserade beloppet. Denna åtgärd kan inte ångras.',
         'cancel_heading' => 'Avbryt order :number',
-        'cancel_notice' => 'Ordern avbryts och dess artiklar återförs till lagret. Ingen återbetalning görs, återbetala kunden separat vid behov. Denna åtgärd kan inte ångras.',
+        'cancel_notice' => 'Ordern avbryts och dess artiklar som ännu inte skickats återförs till lagret. Ingen återbetalning görs, återbetala kunden separat vid behov. Denna åtgärd kan inte ångras.',
         'processing_heading' => 'Börja bearbeta order :number',
         'processing_notice' => 'Ordern flyttas till bearbetning så att den kan förberedas för leverans.',
         'paid_heading' => 'Markera order :number som betald',
         'paid_notice' => 'Betalningen registreras som mottagen och en ny order flyttas till bearbetning. Bekräfta endast om du har tagit emot betalningen utanför Shopper.',
         'complete_heading' => 'Slutför order :number',
         'complete_notice' => 'Ordern markeras som slutförd.',
+        'refund_heading' => 'Återbetala order :number',
+        'refund_notice' => 'Beloppet betalas tillbaka till kunden via orderns betalningsmetod. En manuell betalning registreras som återbetald och måste betalas tillbaka utanför Shopper. Åtgärden kan inte ångras.',
     ],
 
     'shipment' => [
@@ -78,6 +80,19 @@ return [
         'no_events' => 'Inga spårningshändelser ännu.',
     ],
 
+    'refund' => [
+        'refundable' => 'Återbetalningsbart: :refundable av :captured mottaget.',
+        'reason' => 'Orsak',
+        'reasons' => [
+            'requested_by_customer' => 'Begärd av kunden',
+            'duplicate' => 'Dubblett',
+            'fraudulent' => 'Bedräglig',
+        ],
+        'refunded' => 'Återbetald',
+        'pending' => 'Väntande',
+        'net_collected' => 'Netto mottaget',
+    ],
+
     'abandoned_carts' => [
         'menu' => 'Övergivna varukorgar',
         'title' => 'Övergivna varukorgar',
@@ -92,14 +107,22 @@ return [
     ],
 
     'notifications' => [
+        'shipment_empty' => 'Dessa artiklar finns redan i en annan leverans. Uppdatera ordern och försök igen.',
         'archived' => 'Beställningarna har arkiverats!',
         'cancelled' => 'Beställningen har avbrutits!',
+        'cancel_refused' => 'Ordern avbröts inte: betalningen kan ha debiterats, eller så har dess status ändrats. Uppdatera ordern för att se hur det står till.',
+        'cancel_unavailable' => 'Betalningsleverantören går inte att nå, så ordern avbröts inte. Försök igen om några minuter.',
+        'archive_refused' => 'Ordern arkiverades inte: betalningen kan ha debiterats, eller så har dess status ändrats. Uppdatera ordern för att se hur det står till.',
+        'archive_unavailable' => 'Betalningsleverantören går inte att nå, så ordern arkiverades inte. Försök igen om några minuter.',
         'note_added' => 'Anteckningen har lagts till på denna order.',
         'processing' => 'Ordern bearbetas nu!',
         'paid' => 'Ordern är markerad som betald!',
         'captured' => 'Betalningen har bokförts framgångsrikt!',
         'capture_failed' => 'Det gick inte att debitera betalningen.',
         'capture_no_reference' => 'Ingen betalningsreferens hittades för denna order.',
+        'refunded' => 'Återbetalningen har genomförts framgångsrikt!',
+        'refund_pending' => 'Återbetalningen väntar hos betalningsleverantören.',
+        'refund_failed' => 'Det gick inte att återbetala betalningen.',
         'completed' => 'Ordern är markerad som slutförd!',
         'shipment_created' => 'Leveransen har skapats framgångsrikt!',
         'shipment_delivered' => 'Leveransen har markerats som levererad!',

@@ -25,7 +25,7 @@ return [
     'general' => 'Ürün bilgisi',
     'status' => 'Ürün kullanılabilirliği',
     'featured_help_text' => 'Bu ürün öne çıkan olarak işaretlenecek.',
-    'visible_help_text' => 'Bu ürün tüm satış kanallarından gizlenecek.',
+    'visible_help_text' => 'Kapalıyken bu ürün tüm satış kanallarında gizlenir.',
     'availability_description' => 'Ürünlerinizin mağazanızda planlanması için bir yayın tarihi belirtin.',
     'type' => 'Ürün türü',
     'product_type' => 'Varsayılan ürün türü olarak ayarla',
@@ -76,6 +76,7 @@ return [
         'search_label' => 'Varyant ara',
         'search_placeholder' => 'Ürün varyantı ara',
         'variant_information' => 'Varyant bilgisi',
+        'stock_managed_per_location' => 'Bu varyantın stoğunu kendi sayfasından konum bazında yönetin.',
     ],
 
     'reviews' => [
@@ -112,6 +113,7 @@ return [
         'choose' => 'Özellik seç',
         'empty_title' => 'Etkin Özellik Yok',
         'empty_values' => 'Bu ürünle ilişkili özellikler burada listelenir.',
+        'variants_keep_value' => '{1} :count varyant hâlâ :value değerini kullanıyor. Varyantları yeniden oluşturana veya silene kadar satışta kalır.|[2,*] :count varyant hâlâ :value değerini kullanıyor. Varyantları yeniden oluşturana veya silene kadar satışta kalır.',
 
         'swatch' => [
             'action' => 'Değer görseli',
@@ -137,6 +139,7 @@ return [
         'stock_description' => 'Farklı envanterlerinizde stok yönetimi.',
         'empty' => 'Envanterde düzenleme yapılmadı.',
         'movement' => 'Miktar Hareketi',
+        'stock_after' => 'Hareket sonrası stok',
         'initial' => 'Başlangıç envanteri',
         'add' => 'Manuel eklendi',
         'remove' => 'Manuel kaldırıldı',
@@ -206,6 +209,7 @@ return [
         'download_template' => 'Örnek dosya indir',
         'submit' => 'Ürünleri içe aktar',
         'not_mapped' => 'Eşlenmedi',
+        'invalid_header' => 'Dosyanın ilk satırı her sütuna ayrı bir ad vermelidir.',
         'mapping_description' => 'Dosyanızın sütunlarını ürün alanlarıyla eşleştirin. Varyantlar, seçenekler ve görseller otomatik olarak algılanır.',
         'steps' => [
             'upload' => 'Dosya',
@@ -229,6 +233,7 @@ return [
             'cost_per_item' => 'Ürün başına maliyet',
             'currency' => 'Para birimi',
             'quantity' => 'Miktar',
+            'allow_backorder' => 'Arka siparişe izin ver',
             'weight_value' => 'Ağırlık',
             'weight_unit' => 'Ağırlık birimi',
             'seo_title' => 'SEO başlığı',
@@ -239,6 +244,7 @@ return [
             'variants' => 'Varyantlar',
             'stock' => 'Stok adedi',
             'unnamed' => '{1} :count adsız ürün atlanacak.|[2,*] :count adsız ürün atlanacak.',
+            'unsupported_currency' => '{1} :count ürünün fiyatı mağazada etkin olmayan bir para biriminde, bu ürün atlanacak.|[2,*] :count ürünün fiyatı mağazada etkin olmayan bir para biriminde, bu ürünler atlanacak.',
             'more' => 'Ve :count ürün daha…',
         ],
         'progress' => [

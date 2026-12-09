@@ -84,6 +84,8 @@ class RolePermission extends Component implements HasActions, HasSchemas
                 TextInput::make('name')
                     ->label(__('shopper::modals.roles.labels.name'))
                     ->placeholder('manager')
+                    ->unique(table: Role::class, column: 'name', ignoreRecord: true)
+                    ->disabled(! $this->role->can_be_removed)
                     ->live(onBlur: true)
                     ->afterStateUpdated(fn (Set $set, ?string $state): mixed => $set('display_name', Str::title($state)))
                     ->required(),
@@ -142,7 +144,7 @@ class RolePermission extends Component implements HasActions, HasSchemas
                     ->state(function (Get $get): HtmlString {
                         $resource = $get('resource');
 
-                        $badges = collect(['browse', 'read', 'edit', 'add', 'delete'])
+                        $badges = collect(Permission::ACTIONS)
                             ->map(fn (string $prefix): string => Blade::render(
                                 '<x-filament::badge color="gray">{{ $name }}</x-filament::badge>',
                                 ['name' => "{$resource}.{$prefix}"],
@@ -161,9 +163,7 @@ class RolePermission extends Component implements HasActions, HasSchemas
 
                 Permission::generate($resource, $group);
 
-                $actions = ['browse', 'read', 'edit', 'create', 'delete'];
-
-                foreach ($actions as $action) {
+                foreach (Permission::ACTIONS as $action) {
                     $this->role->givePermissionTo("{$resource}.{$action}");
                 }
 

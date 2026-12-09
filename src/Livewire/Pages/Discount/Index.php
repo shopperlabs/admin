@@ -23,12 +23,15 @@ use Filament\Tables\Table;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Cache;
 use Mckenziearts\Icons\Untitledui\Enums\Untitledui;
 use Shopper\Actions\Store\DuplicateDiscountAction;
 use Shopper\Cart\Discounts\DiscountEligibilityManager;
 use Shopper\Core\Enum\DiscountApplyTo;
+use Shopper\Core\Enum\DiscountEligibility;
 use Shopper\Core\Enum\DiscountStatus;
+use Shopper\Core\Enum\DiscountType;
 use Shopper\Core\Enum\PromotionSource;
 use Shopper\Core\Models\Discount;
 use Shopper\Livewire\Pages\AbstractPageComponent;
@@ -72,6 +75,7 @@ class Index extends AbstractPageComponent implements HasActions, HasSchemas, Has
                     }),
                 TextColumn::make('type')
                     ->label(__('shopper::forms.label.type'))
+                    ->formatStateUsing(fn (DiscountType $state): string => $state->getLabel())
                     ->searchable()
                     ->sortable(),
                 ViewColumn::make('value')
@@ -79,12 +83,14 @@ class Index extends AbstractPageComponent implements HasActions, HasSchemas, Has
                     ->view('shopper::livewire.tables.cells.discounts.amount'),
                 TextColumn::make('apply_to')
                     ->label(__('shopper::pages/discounts.applies_to'))
+                    ->formatStateUsing(fn (string $state): string => DiscountApplyTo::from($state)->getLabel())
                     ->toggleable()
                     ->toggledHiddenByDefault()
                     ->color('gray')
                     ->badge(),
                 TextColumn::make('eligibility')
                     ->label(__('shopper::pages/discounts.customer_eligibility'))
+                    ->formatStateUsing(fn (string $state): string => DiscountEligibility::from($state)->getLabel())
                     ->toggleable()
                     ->toggledHiddenByDefault()
                     ->color('gray')
@@ -206,7 +212,15 @@ class Index extends AbstractPageComponent implements HasActions, HasSchemas, Has
                     ->deselectRecordsAfterCompletion(),
             ])
             ->filters([
-                TernaryFilter::make('is_active'),
+                TernaryFilter::make('is_active')
+                    ->label(__('shopper::words.is_enabled')),
+                SelectFilter::make('status')
+                    ->label(__('shopper::forms.label.status'))
+                    ->options(Arr::except(DiscountStatus::options(), DiscountStatus::Draft->value))
+                    ->query(fn (Builder $query, array $data): Builder => $query->when(
+                        $data['value'],
+                        fn (Builder $query, string $status): Builder => $query->whereStatus(DiscountStatus::from($status)),
+                    )),
                 SelectFilter::make('trigger')
                     ->label(__('shopper::pages/discounts.method'))
                     ->options([

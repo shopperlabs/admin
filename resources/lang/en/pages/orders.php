@@ -48,17 +48,19 @@ return [
 
     'modals' => [
         'archived_number' => 'Archived order :number',
-        'archived_notice' => 'Are you sure you want to archived this order? This action will change the income you have earned so far in your store.',
+        'archived_notice' => 'The order will be archived. A payment not yet collected is released, and the items not yet shipped or sent back go back to stock. An order not yet cancelled, with no item delivered or returned, is cancelled first. This action cannot be undone.',
         'capture_heading' => 'Capture payment for order :number',
         'capture_notice' => 'This will charge the customer for the authorized amount. This action cannot be undone.',
         'cancel_heading' => 'Cancel order :number',
-        'cancel_notice' => 'The order will be cancelled and its items returned to stock. No refund is issued, refund the customer separately if needed. This action cannot be undone.',
+        'cancel_notice' => 'The order will be cancelled and its items not yet shipped returned to stock. No refund is issued, refund the customer separately if needed. This action cannot be undone.',
         'processing_heading' => 'Start processing order :number',
         'processing_notice' => 'The order will move to processing so it can be prepared for shipping.',
         'paid_heading' => 'Mark order :number as paid',
         'paid_notice' => 'The payment will be recorded as received and a new order will move to processing. Only confirm if you have collected the payment outside of Shopper.',
         'complete_heading' => 'Complete order :number',
         'complete_notice' => 'The order will be marked as completed.',
+        'refund_heading' => 'Refund order :number',
+        'refund_notice' => 'The amount goes back to the customer through the order\'s payment method. A manual payment is recorded as refunded and must be paid back outside of Shopper. This action cannot be undone.',
     ],
 
     'shipment' => [
@@ -78,6 +80,19 @@ return [
         'no_events' => 'No tracking events yet.',
     ],
 
+    'refund' => [
+        'refundable' => 'Refundable: :refundable of :captured collected.',
+        'reason' => 'Reason',
+        'reasons' => [
+            'requested_by_customer' => 'Requested by customer',
+            'duplicate' => 'Duplicate',
+            'fraudulent' => 'Fraudulent',
+        ],
+        'refunded' => 'Refunded',
+        'pending' => 'Pending',
+        'net_collected' => 'Net collected',
+    ],
+
     'abandoned_carts' => [
         'menu' => 'Abandoned Carts',
         'title' => 'Abandoned Carts',
@@ -95,12 +110,19 @@ return [
         'shipment_empty' => 'These items are already on another shipment. Refresh the order and try again.',
         'archived' => 'The orders has successfully archived !',
         'cancelled' => 'The order has successfully cancelled !',
+        'cancel_refused' => 'The order was not cancelled: its payment may have been collected, or its status changed. Refresh the order to see where it stands.',
+        'cancel_unavailable' => 'The payment provider cannot be reached, so the order was not cancelled. Try again in a few minutes.',
+        'archive_refused' => 'The order was not archived: its payment may have been collected, or its status changed. Refresh the order to see where it stands.',
+        'archive_unavailable' => 'The payment provider cannot be reached, so the order was not archived. Try again in a few minutes.',
         'note_added' => 'Your note has been added to this order.',
         'processing' => 'The order is now being processed!',
         'paid' => 'The order is marked as paid!',
         'captured' => 'The payment has been captured successfully!',
         'capture_failed' => 'Failed to capture the payment.',
         'capture_no_reference' => 'No payment reference found for this order.',
+        'refunded' => 'The refund has been issued!',
+        'refund_pending' => 'The refund is pending with the payment provider.',
+        'refund_failed' => 'Failed to refund the payment.',
         'completed' => 'The order is marked as completed!',
         'shipment_created' => 'The shipment has been created successfully!',
         'shipment_delivered' => 'The shipment has been marked as delivered!',

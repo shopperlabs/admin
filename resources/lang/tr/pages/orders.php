@@ -48,17 +48,19 @@ return [
 
     'modals' => [
         'archived_number' => 'Arşivlenen sipariş :number',
-        'archived_notice' => 'Bu siparişi arşivlemek istediğinizden emin misiniz? Bu işlem, mağazanızda şu ana kadar kazandığınız geliri değiştirecektir.',
+        'archived_notice' => 'Sipariş arşivlenecek. Henüz tahsil edilmemiş ödeme serbest bırakılır, henüz kargoya verilmemiş veya iade edilmiş ürünler stoğa geri eklenir. Henüz iptal edilmemiş ve hiçbir ürünü teslim edilmemiş veya iade edilmemiş bir sipariş önce iptal edilir. Bu işlem geri alınamaz.',
         'capture_heading' => ':number siparişi için ödemeyi tahsil et',
         'capture_notice' => 'Bu, müşteriye yetkilendirilen tutar için ücret yansıtılacaktır. Bu işlem geri alınamaz.',
         'cancel_heading' => ':number numaralı siparişi iptal et',
-        'cancel_notice' => 'Sipariş iptal edilecek ve ürünleri stoğa geri eklenecek. Geri ödeme yapılmaz, gerekirse müşteriye ayrıca geri ödeme yapın. Bu işlem geri alınamaz.',
+        'cancel_notice' => 'Sipariş iptal edilecek ve henüz kargoya verilmemiş ürünleri stoğa geri eklenecek. Geri ödeme yapılmaz, gerekirse müşteriye ayrıca geri ödeme yapın. Bu işlem geri alınamaz.',
         'processing_heading' => ':number numaralı siparişi işleme al',
         'processing_notice' => 'Sipariş, gönderime hazırlanmak üzere işleme alınacak.',
         'paid_heading' => ':number numaralı siparişi ödendi olarak işaretle',
         'paid_notice' => 'Ödeme alınmış olarak kaydedilecek ve yeni bir sipariş işleme alınacak. Yalnızca ödemeyi Shopper dışında tahsil ettiyseniz onaylayın.',
         'complete_heading' => ':number numaralı siparişi tamamla',
         'complete_notice' => 'Sipariş tamamlandı olarak işaretlenecek.',
+        'refund_heading' => ':number siparişini iade et',
+        'refund_notice' => 'Tutar, siparişin ödeme yöntemiyle müşteriye iade edilir. Manuel ödeme iade edildi olarak kaydedilir ve Shopper dışında geri ödenmelidir. Bu işlem geri alınamaz.',
     ],
 
     'shipment' => [
@@ -74,6 +76,19 @@ return [
         'occurred_at' => 'Gerçekleşme zamanı',
         'event_added' => 'Takip etkinliği eklendi.',
         'no_events' => 'Henüz takip etkinliği yok.',
+    ],
+
+    'refund' => [
+        'refundable' => 'İade edilebilir: tahsil edilen :captured tutarın :refundable kadarı.',
+        'reason' => 'Neden',
+        'reasons' => [
+            'requested_by_customer' => 'Müşteri talebi',
+            'duplicate' => 'Mükerrer',
+            'fraudulent' => 'Dolandırıcılık',
+        ],
+        'refunded' => 'İade edildi',
+        'pending' => 'Beklemede',
+        'net_collected' => 'Net tahsilat',
     ],
 
     'abandoned_carts' => [
@@ -92,12 +107,19 @@ return [
     'notifications' => [
         'archived' => 'Siparişler başarıyla arşivlendi!',
         'cancelled' => 'Sipariş başarıyla iptal edildi!',
+        'cancel_refused' => 'Sipariş iptal edilmedi: ödemesi tahsil edilmiş ya da durumu değişmiş olabilir. Son durumu görmek için siparişi yenileyin.',
+        'cancel_unavailable' => 'Ödeme sağlayıcısına ulaşılamıyor, bu yüzden sipariş iptal edilmedi. Birkaç dakika sonra tekrar deneyin.',
+        'archive_refused' => 'Sipariş arşivlenmedi: ödemesi tahsil edilmiş ya da durumu değişmiş olabilir. Son durumu görmek için siparişi yenileyin.',
+        'archive_unavailable' => 'Ödeme sağlayıcısına ulaşılamıyor, bu yüzden sipariş arşivlenmedi. Birkaç dakika sonra tekrar deneyin.',
         'note_added' => 'Notunuz bu siparişe eklendi.',
         'processing' => 'Sipariş şimdi işleniyor!',
         'paid' => 'Sipariş ödendi olarak işaretlendi!',
         'captured' => 'Ödeme başarıyla tahsil edildi!',
         'capture_failed' => 'Ödeme tahsil edilemedi.',
         'capture_no_reference' => 'Bu sipariş için ödeme referansı bulunamadı.',
+        'refunded' => 'İade başarıyla yapıldı!',
+        'refund_pending' => 'İade, ödeme sağlayıcısında beklemede.',
+        'refund_failed' => 'Ödeme iade edilemedi.',
         'completed' => 'Sipariş tamamlandı olarak işaretlendi!',
         'shipment_created' => 'Gönderi başarıyla oluşturuldu!',
         'shipment_delivered' => 'Gönderi teslim edildi olarak işaretlendi!',

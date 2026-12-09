@@ -87,6 +87,7 @@ return [
         'title' => 'Obehörig',
         'body' => 'Behörighet saknas för att utföra denna åtgärd.',
         'administrator_role' => 'Endast en administratör kan hantera administratörsrollen.',
+        'customer_role' => 'Kundrollen kan inte hanteras från teaminställningarna.',
         'administrator_only' => 'Endast en administratör kan skapa eller ta bort en behörighet.',
         'permission_scope' => 'Du kan endast tilldela en behörighet som du själv har.',
         'protected_permission' => 'Denna behörighet krävs av panelen och kan inte tas bort.',
@@ -111,6 +112,10 @@ return [
         'payment_failed' => [
             'title' => 'Betalning misslyckades',
             'body' => 'Ett betalningsförsök för order :number har misslyckats.',
+        ],
+        'payment_voided' => [
+            'title' => 'Betalningsauktorisering makulerad',
+            'body' => 'Betalningsauktoriseringen för order :number makulerades efter att ordern skickats. Ta betalt på annat sätt och markera sedan ordern som betald.',
         ],
         'refund_failed' => [
             'title' => 'Återbetalning misslyckades',

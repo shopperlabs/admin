@@ -23,10 +23,12 @@ use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\View\TablesRenderHook;
 use Illuminate\Auth\Access\AuthorizationException;
+use Illuminate\Auth\Events\Login;
 use Illuminate\Contracts\Debug\ExceptionHandler;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use Illuminate\View\ComponentAttributeBag;
 use Laravel\Passkeys\Passkeys;
 use Livewire\Livewire;
@@ -40,6 +42,7 @@ use Shopper\Core\Traits\HasRegisterConfigAndMigrationFiles;
 use Shopper\Discounts\DiscountEligibilityFieldRegistry;
 use Shopper\Facades\Shopper;
 use Shopper\Http\Middleware\Authenticate;
+use Shopper\Http\Middleware\Dashboard;
 use Shopper\Http\Middleware\DispatchShopper;
 use Shopper\Http\Middleware\SetLocale;
 use Shopper\Http\Responses\LoginResponse;
@@ -151,6 +154,11 @@ final class ShopperServiceProvider extends PackageServiceProvider
         $this->app->register(ComponentsServiceProvider::class);
 
         $this->app['events']->listen(OrderCreated::class, EnsureCustomerRole::class);
+        $this->app['events']->listen(Login::class, function (Login $event): void {
+            if ($event->guard === config('shopper.auth.guard')) {
+                session()->forget('shopper.auth.user');
+            }
+        });
 
         if (config('shopper.admin.notifications.database.enabled')) {
             $this->app->register(EventServiceProvider::class);
@@ -258,9 +266,17 @@ final class ShopperServiceProvider extends PackageServiceProvider
     {
         Livewire::addPersistentMiddleware([
             Authenticate::class,
+            Dashboard::class,
             DispatchShopper::class,
             SetLocale::class,
         ]);
+
+        $this->app->booted(fn () => Livewire::addPersistentMiddleware(
+            collect($this->app['router']->resolveMiddleware(config('shopper.routes.middleware', [])))
+                ->filter(fn (mixed $middleware): bool => is_string($middleware))
+                ->map(fn (string $middleware): string => Str::before($middleware, ':'))
+                ->all()
+        ));
 
         foreach (array_merge(
             $this->getLivewireComponents(),
@@ -329,6 +345,7 @@ final class ShopperServiceProvider extends PackageServiceProvider
             'pink' => Color::Pink,
             'mauve' => Color::Mauve,
             'olive' => Color::Olive,
+            'orange' => Color::Orange,
         ]);
 
         Field::configureUsing(

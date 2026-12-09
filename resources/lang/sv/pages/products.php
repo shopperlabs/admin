@@ -25,7 +25,7 @@ return [
     'general' => 'Produktinformation',
     'status' => 'Produkttillgänglighet',
     'featured_help_text' => 'Denna produkt kommer att markeras som utvald.',
-    'visible_help_text' => 'Denna produkt kommer att döljas från alla säljkanaler.',
+    'visible_help_text' => 'När den är avstängd döljs produkten i alla säljkanaler.',
     'availability_description' => 'Ange ett publiceringsdatum så att produkten schemaläggs i butiken.',
     'type' => 'Produkttyp',
     'product_type' => 'Ange som standardprodukttyp',
@@ -76,6 +76,7 @@ return [
         'search_label' => 'Sök variant',
         'search_placeholder' => 'Sök produktvariant',
         'variant_information' => 'Variantinformation',
+        'stock_managed_per_location' => 'Hantera lagret för den här varianten per lagerplats från dess sida.',
     ],
 
     'reviews' => [
@@ -112,6 +113,7 @@ return [
         'choose' => 'Välj attribut',
         'empty_title' => 'Inga aktiverade attribut',
         'empty_values' => 'De attribut som är förknippade med denna produkt listas här.',
+        'variants_keep_value' => '{1} :count variant använder fortfarande :value. Den förblir till salu tills du genererar om varianterna eller tar bort den.|[2,*] :count varianter använder fortfarande :value. De förblir till salu tills du genererar om varianterna eller tar bort dem.',
 
         'swatch' => [
             'action' => 'Färgprovsbild (Swatch)',
@@ -137,6 +139,7 @@ return [
         'stock_description' => 'Lagerhantering på dina olika lagerplatser.',
         'empty' => 'Inga justeringar har gjorts i lagret.',
         'movement' => 'Lagersaldorörelse',
+        'stock_after' => 'Saldo efter',
         'initial' => 'Initialt lager',
         'add' => 'Manuellt tillagt',
         'remove' => 'Manuellt borttaget',
@@ -206,6 +209,7 @@ return [
         'download_template' => 'Ladda ner en exempelfil',
         'submit' => 'Importera produkter',
         'not_mapped' => 'Ej matchad',
+        'invalid_header' => 'Filens första rad måste ge varje kolumn ett eget namn.',
         'mapping_description' => 'Matcha kolumnerna i filen med produktfälten. Varianter, alternativ och bilder detekteras automatiskt.',
         'steps' => [
             'upload' => 'Ladda upp',
@@ -229,6 +233,7 @@ return [
             'cost_per_item' => 'Kostnad per produkt',
             'currency' => 'Valuta',
             'quantity' => 'Antal',
+            'allow_backorder' => 'Tillåt restorder (köp vid slut i lager)',
             'weight_value' => 'Vikt',
             'weight_unit' => 'Viktenhet',
             'seo_title' => 'SEO-titel',
@@ -239,6 +244,7 @@ return [
             'variants' => 'Varianter',
             'stock' => 'Lagerenheter',
             'unnamed' => '{1} :count produkt saknar namn och kommer att hoppas över.|[2,*] :count produkter saknar namn och kommer att hoppas över.',
+            'unsupported_currency' => '{1} :count produkt har ett pris i en valuta som inte är aktiverad i butiken och kommer att hoppas över.|[2,*] :count produkter har ett pris i en valuta som inte är aktiverad i butiken och kommer att hoppas över.',
             'more' => 'Och :count fler produkter…',
         ],
         'progress' => [

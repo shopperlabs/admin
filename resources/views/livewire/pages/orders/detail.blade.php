@@ -41,14 +41,22 @@
                     </div>
                 </div>
                 <div class="flex items-center gap-3">
-                    @if (! $order->isCompleted())
-                        <div class="hidden sm:flex sm:items-center sm:gap-3">
-                            @if ($order->isPaymentAuthorized())
-                                {{ $this->capturePaymentAction }}
-                            @endif
+                    @if ($this->refundPaymentAction->isVisible())
+                        {{ $this->refundPaymentAction }}
+                    @endif
 
-                            {{ $this->archiveAction }}
-                        </div>
+                    @if (! $order->isCompleted())
+                        @if ($this->capturePaymentAction->isVisible() || $this->archiveAction->isVisible())
+                            <div class="hidden sm:flex sm:items-center sm:gap-3">
+                                @if ($this->capturePaymentAction->isVisible())
+                                    {{ $this->capturePaymentAction }}
+                                @endif
+
+                                @if ($this->archiveAction->isVisible())
+                                    {{ $this->archiveAction }}
+                                @endif
+                            </div>
+                        @endif
 
                         <x-filament-actions::group
                             :actions="[

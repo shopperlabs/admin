@@ -62,7 +62,6 @@ return [
     'previous_order' => 'Previous order',
     'next_order' => 'Next order',
     'event' => 'Event',
-    'adjustment' => 'Adjustment',
     'is_enabled' => 'Enabled',
     'is_disabled' => 'Disabled',
 
@@ -157,8 +156,8 @@ return [
     'seo' => [
         'title' => 'Search Engine Optimization',
         'slug' => 'SEO',
-        'description' => 'Improve your ranking and how your :name page will appear in search engines results.',
-        'sub_description' => 'Here is a preview of what an search engine can display, play with it!',
+        'description' => 'Improve your ranking and how your :name page will appear in search engine results.',
+        'sub_description' => 'Here is a preview of what a search engine can display, play with it!',
         'characters' => '160 characters', // to replace in blade file
     ],
 

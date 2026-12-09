@@ -55,6 +55,12 @@ return [
         'two_factor_generate' => 'Has regenerado exitosamente tus códigos de recuperación de autenticación de dos factores.',
     ],
 
+    'passkeys' => [
+        'registered' => 'Tu llave de acceso se ha registrado correctamente',
+        'deleted' => 'Tu llave de acceso se ha eliminado correctamente',
+        'failed' => 'No se pudo registrar tu llave de acceso',
+    ],
+
     'orders' => [
         'archived' => 'Pedido archivado exitosamente',
     ],
@@ -81,6 +87,7 @@ return [
         'title' => 'No autorizado',
         'body' => 'No tienes permiso para realizar esta acción.',
         'administrator_role' => 'Solo un administrador puede gestionar el rol de administrador.',
+        'customer_role' => 'El rol de cliente no se puede gestionar desde los ajustes del equipo.',
         'administrator_only' => 'Solo un administrador puede crear o eliminar un permiso.',
         'permission_scope' => 'Solo puedes conceder un permiso que tú mismo posees.',
         'protected_permission' => 'El panel necesita este permiso y no se puede eliminar.',
@@ -105,6 +112,10 @@ return [
         'payment_failed' => [
             'title' => 'Pago fallido',
             'body' => 'Un intento de pago para el pedido :number ha fallado.',
+        ],
+        'payment_voided' => [
+            'title' => 'Autorización de pago anulada',
+            'body' => 'La autorización de pago del pedido :number se anuló después del envío. Cobra el pago por otra vía y luego marca el pedido como pagado.',
         ],
         'refund_failed' => [
             'title' => 'Reembolso fallido',

@@ -48,17 +48,19 @@ return [
 
     'modals' => [
         'archived_number' => 'Archivé la commande :number',
-        'archived_notice' => 'Êtes-vous sûr de vouloir archiver cette commande ? Cette action modifiera le revenu que vous avez gagné jusqu\'à présent dans votre magasin.',
+        'archived_notice' => "La commande sera archivée. Un paiement pas encore encaissé est libéré, et les articles pas encore expédiés ou retournés sont remis en stock. Une commande non annulée, dont aucun article n'a été livré ni retourné, est d'abord annulée. Cette action est irréversible.",
         'capture_heading' => 'Capturer le paiement de la commande :number',
         'capture_notice' => 'Le montant autorisé sera débité du client. Cette action est irréversible.',
         'cancel_heading' => 'Annuler la commande :number',
-        'cancel_notice' => 'La commande sera annulée et ses articles remis en stock. Aucun remboursement n\'est effectué, remboursez le client séparément si besoin. Cette action est irréversible.',
+        'cancel_notice' => 'La commande sera annulée et ses articles pas encore expédiés remis en stock. Aucun remboursement n\'est effectué, remboursez le client séparément si besoin. Cette action est irréversible.',
         'processing_heading' => 'Traiter la commande :number',
         'processing_notice' => 'La commande passera en traitement pour être préparée à l\'expédition.',
         'paid_heading' => 'Marquer la commande :number comme payée',
         'paid_notice' => 'Le paiement sera enregistré comme reçu et une nouvelle commande passera en traitement. Ne confirmez que si vous avez encaissé le paiement en dehors de Shopper.',
         'complete_heading' => 'Terminer la commande :number',
         'complete_notice' => 'La commande sera marquée comme terminée.',
+        'refund_heading' => 'Rembourser la commande :number',
+        'refund_notice' => 'Le montant est rendu au client via le moyen de paiement de la commande. Un paiement manuel est enregistré comme remboursé et doit être rendu en dehors de Shopper. Cette action est irréversible.',
     ],
 
     'shipment' => [
@@ -78,6 +80,19 @@ return [
         'no_events' => 'Aucun événement de suivi.',
     ],
 
+    'refund' => [
+        'refundable' => 'Remboursable : :refundable sur :captured encaissés.',
+        'reason' => 'Motif',
+        'reasons' => [
+            'requested_by_customer' => 'Demande du client',
+            'duplicate' => 'Doublon',
+            'fraudulent' => 'Fraude',
+        ],
+        'refunded' => 'Remboursé',
+        'pending' => 'En attente',
+        'net_collected' => 'Net encaissé',
+    ],
+
     'abandoned_carts' => [
         'menu' => 'Paniers abandonnés',
         'title' => 'Paniers abandonnés',
@@ -95,12 +110,19 @@ return [
         'shipment_empty' => 'Ces articles sont déjà rattachés à une autre expédition. Actualisez la commande et réessayez.',
         'archived' => 'La commande a été archivée avec succès !',
         'cancelled' => 'La commande a été annulée avec succès !',
+        'cancel_refused' => "La commande n'a pas été annulée : son paiement a peut-être été encaissé, ou son statut a changé. Actualisez la commande pour voir où elle en est.",
+        'cancel_unavailable' => "Le prestataire de paiement est injoignable, la commande n'a donc pas été annulée. Réessayez dans quelques minutes.",
+        'archive_refused' => "La commande n'a pas été archivée : son paiement a peut-être été encaissé, ou son statut a changé. Actualisez la commande pour voir où elle en est.",
+        'archive_unavailable' => "Le prestataire de paiement est injoignable, la commande n'a donc pas été archivée. Réessayez dans quelques minutes.",
         'note_added' => 'Votre note a été ajoutée à cette commande.',
         'processing' => 'La commande est maintenant en cours de traitement !',
         'paid' => 'La commande est marquée comme payée !',
         'captured' => 'Le paiement a été capturé avec succès !',
         'capture_failed' => 'Échec de la capture du paiement.',
         'capture_no_reference' => 'Aucune référence de paiement trouvée pour cette commande.',
+        'refunded' => 'Le remboursement a été effectué avec succès !',
+        'refund_pending' => 'Le remboursement est en attente chez le prestataire de paiement.',
+        'refund_failed' => 'Échec du remboursement.',
         'completed' => 'La commande est marquée comme complète !',
         'shipment_created' => "L'expédition a été créée avec succès !",
         'shipment_delivered' => "L'expédition a été marquée comme livrée !",

@@ -25,7 +25,7 @@ return [
     'general' => 'Information générale du produit',
     'status' => 'Disponibilité du produit',
     'featured_help_text' => 'Ce produit sera marqué comme étant en vedette.',
-    'visible_help_text' => 'Ce produit sera caché de tous les canaux de vente.',
+    'visible_help_text' => 'Désactivé, ce produit est masqué sur tous les canaux de vente.',
     'availability_description' => 'Spécifiez une date de publication pour que vos produits soient programmés sur votre boutique.',
     'type' => 'Type de product',
     'product_type' => 'Définir comme Type par défaut',
@@ -76,6 +76,7 @@ return [
         'search_label' => 'Recherche de variantes',
         'search_placeholder' => 'Rechercher une variante du produit',
         'variant_information' => 'Informations sur la variante',
+        'stock_managed_per_location' => 'Gérez le stock de cette variante par emplacement depuis sa page.',
     ],
 
     'reviews' => [
@@ -112,6 +113,7 @@ return [
         'choose' => 'Sélectionner des attributs',
         'empty_title' => 'Aucun attribut activé',
         'empty_values' => 'Les attributs associés a ce produit seront listés ici.',
+        'variants_keep_value' => '{1} :count variante utilise encore :value. Elle reste en vente jusqu\'à ce que vous régénériez les variantes ou la supprimiez.|[2,*] :count variantes utilisent encore :value. Elles restent en vente jusqu\'à ce que vous régénériez les variantes ou les supprimiez.',
 
         'swatch' => [
             'action' => 'Image de la valeur',
@@ -137,6 +139,7 @@ return [
         'stock_description' => 'Gestion des stocks dans vos différents inventaires.',
         'empty' => 'Aucun ajustement n\'a été effectué sur l\'inventaire.',
         'movement' => 'Mouvement des quantités',
+        'stock_after' => 'Stock après',
         'initial' => 'Stock initial',
         'add' => 'Ajout manuel',
         'remove' => 'Retrait manuel',
@@ -206,6 +209,7 @@ return [
         'download_template' => 'Télécharger un fichier d\'exemple',
         'submit' => 'Importer les produits',
         'not_mapped' => 'Non associée',
+        'invalid_header' => 'La première ligne du fichier doit donner un nom distinct à chaque colonne.',
         'mapping_description' => 'Associez les colonnes de votre fichier aux champs produit. Les variantes, options et images sont détectées automatiquement.',
         'steps' => [
             'upload' => 'Fichier',
@@ -229,6 +233,7 @@ return [
             'cost_per_item' => 'Coût par article',
             'currency' => 'Devise',
             'quantity' => 'Quantité',
+            'allow_backorder' => 'Autoriser les commandes différées',
             'weight_value' => 'Poids',
             'weight_unit' => 'Unité de poids',
             'seo_title' => 'Titre SEO',
@@ -239,6 +244,7 @@ return [
             'variants' => 'Variantes',
             'stock' => 'Unités en stock',
             'unnamed' => '{1} :count produit sans nom sera ignoré.|[2,*] :count produits sans nom seront ignorés.',
+            'unsupported_currency' => '{1} :count produit a un prix dans une devise non activée sur la boutique et sera ignoré.|[2,*] :count produits ont un prix dans une devise non activée sur la boutique et seront ignorés.',
             'more' => 'Et :count autres produits…',
         ],
         'progress' => [

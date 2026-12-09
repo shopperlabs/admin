@@ -25,7 +25,7 @@ return [
     'general' => 'Product information',
     'status' => 'Product availability',
     'featured_help_text' => 'This product will be marked as featured.',
-    'visible_help_text' => 'This product will be hidden from all sales channels.',
+    'visible_help_text' => 'When off, this product is hidden from all sales channels.',
     'availability_description' => 'Specify a publication date so that your product are scheduled on your store.',
     'type' => 'Product type',
     'product_type' => 'Set as default product type',
@@ -76,6 +76,7 @@ return [
         'search_label' => 'Search variant',
         'search_placeholder' => 'Search product variant',
         'variant_information' => 'Variant information',
+        'stock_managed_per_location' => 'Manage this variant\'s stock per location from its page.',
     ],
 
     'reviews' => [
@@ -112,6 +113,7 @@ return [
         'choose' => 'Choose attributes',
         'empty_title' => 'No enabled Attributes',
         'empty_values' => 'The attributes associated with this product are listed here.',
+        'variants_keep_value' => '{1} :count variant still uses :value. It stays on sale until you regenerate the variants or delete it.|[2,*] :count variants still use :value. They stay on sale until you regenerate the variants or delete them.',
 
         'swatch' => [
             'action' => 'Swatch image',
@@ -137,6 +139,7 @@ return [
         'stock_description' => 'Stock management in your different inventories.',
         'empty' => 'No adjustments made to inventory.',
         'movement' => 'Quantity Movement',
+        'stock_after' => 'Stock after',
         'initial' => 'Initial inventory',
         'add' => 'Manually added',
         'remove' => 'Manually removed',
@@ -145,7 +148,7 @@ return [
     'shipping' => [
         'description' => 'Product information about return product or define if product can be shipping to the customer.',
         'package_dimension' => 'Package dimension',
-        'package_dimension_description' => 'Charge additional shipping costs based on packet dimensions covered here.',
+        'package_dimension_description' => 'Charge additional shipping costs based on package dimensions covered here.',
     ],
 
     'related' => [
@@ -206,6 +209,7 @@ return [
         'download_template' => 'Download a sample file',
         'submit' => 'Import products',
         'not_mapped' => 'Not mapped',
+        'invalid_header' => 'The first row of the file must give each column its own name.',
         'mapping_description' => 'Match the columns of your file with the product fields. Variants, options and images are detected automatically.',
         'steps' => [
             'upload' => 'Upload',
@@ -229,6 +233,7 @@ return [
             'cost_per_item' => 'Cost per item',
             'currency' => 'Currency',
             'quantity' => 'Quantity',
+            'allow_backorder' => 'Allow backorder',
             'weight_value' => 'Weight',
             'weight_unit' => 'Weight unit',
             'seo_title' => 'SEO title',
@@ -239,6 +244,7 @@ return [
             'variants' => 'Variants',
             'stock' => 'Stock units',
             'unnamed' => '{1} :count product has no name and will be skipped.|[2,*] :count products have no name and will be skipped.',
+            'unsupported_currency' => '{1} :count product has a price in a currency that is not enabled on the store and will be skipped.|[2,*] :count products have a price in a currency that is not enabled on the store and will be skipped.',
             'more' => 'And :count more products…',
         ],
         'progress' => [
