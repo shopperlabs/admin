@@ -45,7 +45,7 @@ return [
     'customer_orders' => 'has already placed :number order(s)',
     'customer_infos' => 'Contact Information',
     'customer_infos_empty' => 'No information available for this customer',
-    'no_customer' => 'Client inconnu',
+    'no_customer' => 'Unknown customer',
 
     'modals' => [
         'archived_number' => 'Archived order :number',
@@ -61,7 +61,7 @@ return [
         'complete_heading' => 'Complete order :number',
         'complete_notice' => 'The order will be marked as completed.',
         'refund_heading' => 'Refund order :number',
-        'refund_notice' => 'The amount goes back to the customer through the order\'s payment method. A manual payment is recorded as refunded and must be paid back outside of Shopper. This action cannot be undone.',
+        'refund_notice' => 'The amount goes back to the customer through the order\'s payment method. A manual payment is recorded as refunded and must be paid back outside of Shopper. Items not yet shipped stay reserved until the order is cancelled. This action cannot be undone.',
     ],
 
     'shipment' => [
@@ -105,6 +105,12 @@ return [
         'billing_address' => 'Billing Address',
         'empty' => 'No abandoned carts',
         'empty_description' => 'There are no abandoned carts at this time.',
+    ],
+
+    'refunds' => [
+        'title' => 'Refunds',
+        'empty' => 'No refunds yet',
+        'empty_description' => 'Refunds issued from an order appear here.',
     ],
 
     'notifications' => [

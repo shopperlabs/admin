@@ -68,12 +68,12 @@
                 {{ __('shopper::pages/discounts.stats.aov_with') }}
             </dt>
             <dd class="font-heading text-sh-fg mt-1 truncate text-xl font-bold">
-                {{ $stats['orders_count'] > 0 ? shopper_money_format($stats['aov_with'], $currency) : '—' }}
+                {{ $stats['aov_with'] !== null ? shopper_money_format($stats['aov_with'], $currency) : '—' }}
             </dd>
         </div>
     </dl>
 
     <p class="text-sh-fg-muted mt-4 text-xs">
-        {{ __('shopper::pages/discounts.stats.disclaimer') }}
+        {{ __('shopper::pages/discounts.stats.disclaimer', ['currency' => $currency]) }}
     </p>
 </x-shopper::card>

@@ -23,6 +23,7 @@ use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Cache;
 use Livewire\Attributes\Url;
 use Mckenziearts\Icons\Untitledui\Enums\Untitledui;
@@ -31,8 +32,12 @@ use Shopper\Core\Enum\OrderStatus;
 use Shopper\Core\Enum\PaymentStatus;
 use Shopper\Core\Enum\ShippingStatus;
 use Shopper\Core\Models\Contracts\Order;
+use Shopper\Core\Models\Contracts\Product;
+use Shopper\Core\Models\Contracts\ProductVariant;
 use Shopper\Core\Models\Currency;
+use Shopper\Core\Models\OrderItem;
 use Shopper\Livewire\Pages\AbstractPageComponent;
+use Shopper\Models\Contracts\ShopperUser;
 use Shopper\Traits\HandlesAuthorizationExceptions;
 
 class Index extends AbstractPageComponent implements HasActions, HasSchemas, HasTable
@@ -67,10 +72,15 @@ class Index extends AbstractPageComponent implements HasActions, HasSchemas, Has
                 ->badge(fn (): int => $this->tabCounts()['open'])
                 ->badgeColor('success')
                 ->query(
-                    fn (Builder $query): Builder => $query
-                        ->whereIn('status', [OrderStatus::New, OrderStatus::Processing])
-                        ->where('shipping_status', ShippingStatus::Unfulfilled)
+                    fn (Builder $query): Builder => $this->unfulfilled($query)
+                        ->where('payment_status', '<>', PaymentStatus::Refunded)
+                        ->whereNot(fn (Builder $query): Builder => $query->unpaidOnline())
                 ),
+            'pending_payment' => Tab::make(PaymentStatus::Pending->getLabel())
+                ->icon(PaymentStatus::Pending->getIcon())
+                ->badge(fn (): int => $this->tabCounts()['pending_payment'])
+                ->badgeColor('warning')
+                ->query(fn (Builder $query): Builder => $this->unfulfilled($query)->unpaidOnline()),
             'paid' => Tab::make(PaymentStatus::Paid->getLabel())
                 ->icon(PaymentStatus::Paid->getIcon())
                 ->badge(fn (): int => $this->tabCounts()['paid'])
@@ -107,29 +117,43 @@ class Index extends AbstractPageComponent implements HasActions, HasSchemas, Has
     }
 
     /**
-     * One cached aggregate for every tab badge, instead of six live counts
+     * One cached aggregate for every tab badge, instead of seven live counts
      * (one of them unfiltered) on every page load.
      *
-     * @return array{all: int, open: int, paid: int, fulfilled: int, cancelled: int, archived: int}
+     * @return array{all: int, open: int, pending_payment: int, paid: int, fulfilled: int, cancelled: int, archived: int}
      */
     public function tabCounts(): array
     {
-        return Cache::flexible('admin:orders:tab-counts', [60, 300], function (): array {
-            $orders = resolve(Order::class)::query()
+        return Cache::flexible('admin:orders:tabs', [60, 300], function (): array {
+            $order = resolve(Order::class);
+
+            $orders = $order::query()
                 ->toBase()
+                ->leftJoinSub(
+                    $order::query()->unpaidOnline()->select('id as unpaid_order_id'),
+                    'unpaid_orders',
+                    'unpaid_order_id',
+                    '=',
+                    $order->qualifyColumn('id')
+                )
                 ->select(['status', 'payment_status', 'shipping_status'])
-                ->selectRaw('COUNT(*) as aggregate')
+                ->selectRaw('COUNT(*) as aggregate, COUNT(unpaid_order_id) as unpaid')
                 ->groupBy('status', 'payment_status', 'shipping_status')
                 ->get();
 
-            $sum = fn (callable $matches): int => (int) $orders
+            $sum = fn (callable $matches, string $column = 'aggregate'): int => (int) $orders
                 ->filter(fn (object $row): bool => $matches($row))
-                ->sum('aggregate');
+                ->sum($column);
+
+            $unfulfilled = fn (object $row): bool => in_array($row->status, [OrderStatus::New->value, OrderStatus::Processing->value], true)
+                && $row->shipping_status === ShippingStatus::Unfulfilled->value;
+
+            $pendingPayment = $sum($unfulfilled, 'unpaid');
 
             return [
                 'all' => (int) $orders->sum('aggregate'),
-                'open' => $sum(fn (object $row): bool => in_array($row->status, [OrderStatus::New->value, OrderStatus::Processing->value], true)
-                    && $row->shipping_status === ShippingStatus::Unfulfilled->value),
+                'open' => $sum(fn (object $row): bool => $unfulfilled($row) && $row->payment_status !== PaymentStatus::Refunded->value) - $pendingPayment,
+                'pending_payment' => $pendingPayment,
                 'paid' => $sum(fn (object $row): bool => $row->payment_status === PaymentStatus::Paid->value),
                 'fulfilled' => $sum(fn (object $row): bool => in_array($row->shipping_status, [ShippingStatus::Shipped->value, ShippingStatus::PartiallyShipped->value], true)),
                 'cancelled' => $sum(fn (object $row): bool => $row->status === OrderStatus::Cancelled->value),
@@ -234,8 +258,49 @@ class Index extends AbstractPageComponent implements HasActions, HasSchemas, Has
                         )),
                 SelectFilter::make('customer_id')
                     ->label(__('shopper::words.customer'))
-                    ->relationship('customer', 'first_name')
-                    ->searchable(),
+                    ->searchable()
+                    ->options(fn (): array => $this->customers()->limit(10)->get()->pluck('full_name', 'id')->all())
+                    ->getSearchResultsUsing(fn (string $search): array => collect(explode(' ', mb_trim($search)))
+                        ->reduce(fn (Builder $query, string $word): Builder => $query
+                            ->where(fn (Builder $query): Builder => $query
+                                ->whereLike('first_name', "%{$word}%")
+                                ->orWhereLike('last_name', "%{$word}%")), $this->customers())
+                        ->limit(50)
+                        ->get()
+                        ->pluck('full_name', 'id')
+                        ->all())
+                    ->getOptionLabelUsing(fn (int|string $value): ?string => $this->customerName($value))
+                    ->indicateUsing(function (array $state): ?string {
+                        $name = filled($state['value'] ?? null) ? $this->customerName($state['value']) : null;
+
+                        return $name === null ? null : __('shopper::words.customer').': '.$name;
+                    }),
+                SelectFilter::make('product')
+                    ->label(__('shopper::words.product'))
+                    ->multiple()
+                    ->searchable()
+                    ->options(fn (): array => $this->soldProducts()->limit(10)->pluck('name', 'id')->all())
+                    ->getSearchResultsUsing(fn (string $search): array => $this->soldProducts()
+                        ->where(fn (Builder $query): Builder => $query
+                            ->whereLike('name', "%{$search}%")
+                            ->orWhereLike('sku', "%{$search}%")
+                            ->orWhereHas('variants', fn (Builder $query): Builder => $query->whereLike('sku', "%{$search}%")))
+                        ->limit(50)
+                        ->pluck('name', 'id')
+                        ->all())
+                    ->getOptionLabelsUsing(fn (array $values): array => $this->productNames($values))
+                    ->query(fn (Builder $query, array $data): Builder => $query->when(
+                        $data['values'] ?? null,
+                        fn (Builder $query, array $ids): Builder => $query->whereHas(
+                            'items',
+                            fn (Builder $query): Builder => $this->whereProducts($query, $ids),
+                        ),
+                    ))
+                    ->indicateUsing(function (array $state): ?string {
+                        $names = $this->productNames($state['values'] ?? []);
+
+                        return $names === [] ? null : __('shopper::words.product').': '.collect($names)->join(', ', ' & ');
+                    }),
                 SelectFilter::make('status')
                     ->label(__('shopper::forms.label.status'))
                     ->options(OrderStatus::options())
@@ -294,5 +359,90 @@ class Index extends AbstractPageComponent implements HasActions, HasSchemas, Has
     {
         return view('shopper::livewire.pages.orders.index')
             ->title(__('shopper::pages/orders.menu'));
+    }
+
+    /**
+     * @param  Builder<\Shopper\Core\Models\Order>  $query
+     * @return Builder<\Shopper\Core\Models\Order>
+     */
+    private function unfulfilled(Builder $query): Builder
+    {
+        return $query
+            ->whereIn('status', [OrderStatus::New, OrderStatus::Processing])
+            ->where('shipping_status', ShippingStatus::Unfulfilled);
+    }
+
+    /**
+     * @return Builder<Model>
+     */
+    private function customers(): Builder
+    {
+        /** @var Model $user */
+        $user = resolve(config('auth.providers.users.model'));
+
+        return $user::query()->whereHas('orders')->latest('id');
+    }
+
+    private function customerName(int|string $id): ?string
+    {
+        /** @var (Model&ShopperUser)|null $customer */
+        $customer = $this->customers()->find($id);
+
+        return $customer?->full_name;
+    }
+
+    /**
+     * @param  array<int, int|string>  $ids
+     * @return array<int|string, string>
+     */
+    private function productNames(array $ids): array
+    {
+        if ($ids === []) {
+            return [];
+        }
+
+        return resolve(Product::class)::query()->withTrashed()->whereKey($ids)->pluck('name', 'id')->all();
+    }
+
+    /**
+     * @return Builder<covariant Model&Product>
+     */
+    private function soldProducts(): Builder
+    {
+        $product = resolve(Product::class);
+        $variant = resolve(ProductVariant::class);
+        $soldIds = fn (string $type): Builder => OrderItem::query()
+            ->select('product_id')
+            ->distinct()
+            ->where('product_type', $type);
+
+        return $product::query()
+            ->withTrashed()
+            ->where(fn (Builder $query): Builder => $query
+                ->whereIn('id', $soldIds($product->getMorphClass()))
+                ->orWhereIn('id', $variant::query()
+                    ->select('product_id')
+                    ->distinct()
+                    ->whereIn('id', $soldIds($variant->getMorphClass()))))
+            ->latest('id');
+    }
+
+    /**
+     * @param  Builder<Model>  $query
+     * @param  array<int, int|string>  $ids
+     * @return Builder<Model>
+     */
+    private function whereProducts(Builder $query, array $ids): Builder
+    {
+        $variant = resolve(ProductVariant::class);
+        $variantIds = $variant::query()->whereIn('product_id', $ids)->pluck('id');
+
+        return $query->where(fn (Builder $query): Builder => $query
+            ->where(fn (Builder $query): Builder => $query
+                ->where('product_type', resolve(Product::class)->getMorphClass())
+                ->whereIn('product_id', $ids))
+            ->orWhere(fn (Builder $query): Builder => $query
+                ->where('product_type', $variant->getMorphClass())
+                ->whereIn('product_id', $variantIds)));
     }
 }

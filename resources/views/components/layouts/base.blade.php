@@ -7,6 +7,7 @@
 <!DOCTYPE html>
 <html
     lang="{{ str_replace('_', '-', app()->getLocale()) }}"
+    dir="{{ __('filament-panels::layout.direction') }}"
     class="sh min-h-screen scroll-smooth antialiased"
     data-theme="{{ $activeTheme->id }}"
 >
@@ -68,7 +69,7 @@
 
         <script>
             const loadDarkMode = () => {
-                window.theme = localStorage.getItem('theme')
+                window.theme = localStorage.getItem('theme') ?? 'system'
 
                 if (
                     window.theme === 'dark' ||

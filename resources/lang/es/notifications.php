@@ -26,8 +26,6 @@ return [
         'password' => 'La contraseña no coincide con nuestros registros.',
     ],
 
-    'analytics' => 'Tus configuraciones de análisis se han actualizado correctamente',
-
     'store_info' => 'La información de la tienda se ha actualizado exitosamente',
 
     'inventory' => [
@@ -94,10 +92,15 @@ return [
     ],
 
     'database' => [
+        'view_product' => 'Ver producto',
         'view_products' => 'Ver productos',
         'product_import' => [
             'title' => 'Importación de productos finalizada',
             'body' => ':imported productos importados, :failed fallidos.',
+        ],
+        'low_stock' => [
+            'title' => 'Stock bajo',
+            'body' => ':product: quedan :stock, para un stock de seguridad de :threshold.',
         ],
         'open' => 'Abrir notificaciones',
         'view_order' => 'Ver pedido',

@@ -16,11 +16,11 @@
 @endphp
 
 <x-shopper::layouts.app :$title>
-    <div class="bg-sh-surface border-sh-border sticky top-0 z-10 border-b py-8">
+    <div class="bg-sh-surface border-sh-border top-0 z-10 border-b py-5 md:sticky md:py-8">
         <x-shopper::container>
             <x-shopper::heading>
                 <x-slot:title>
-                    <div class="space-y-2">
+                    <div class="min-w-0 space-y-2">
                         @if ($product->type)
                             <x-filament::badge
                                 :color="$product->type->getColor()"
@@ -31,7 +31,9 @@
                             </x-filament::badge>
                         @endif
 
-                        <h2 class="font-heading text-sh-fg text-2xl font-bold sm:truncate sm:text-3xl sm:leading-9">
+                        <h2
+                            class="font-heading text-sh-fg text-2xl font-bold wrap-anywhere sm:truncate sm:text-3xl sm:leading-9"
+                        >
                             {{ $product->name }}
                         </h2>
                     </div>
@@ -57,10 +59,10 @@
             )
         "
     >
-        <div class="flex py-8">
-            <aside class="shrink-0 pl-4 transition-all duration-200" :class="collapsed ? 'w-15' : 'w-58'">
-                <div class="sticky top-34 space-y-6">
-                    <div class="flex" :class="collapsed ? 'justify-center' : 'justify-end'">
+        <div class="flex flex-col gap-5 py-5 md:flex-row md:gap-0 md:py-8">
+            <aside class="shrink-0 px-4 transition-all duration-200 md:pe-0" :class="collapsed ? 'md:w-15' : 'md:w-58'">
+                <div class="md:sticky md:top-34 md:space-y-6">
+                    <div class="flex max-md:hidden" :class="collapsed ? 'justify-center' : 'justify-end'">
                         <button
                             type="button"
                             x-on:click="collapsed = ! collapsed"
@@ -68,7 +70,7 @@
                             :aria-label="collapsed ? @js(__('shopper::words.expand')) : @js(__('shopper::words.collapse'))"
                             x-tooltip="{
                                 content: () => (collapsed ? @js(__('shopper::words.expand')) : @js(__('shopper::words.collapse'))),
-                                placement: 'right',
+                                placement: document.dir === 'rtl' ? 'left' : 'right',
                                 theme: $store.theme,
                             }"
                         >
@@ -76,7 +78,7 @@
                                 class="inline-flex transition-transform duration-200"
                                 :class="collapsed ? 'rotate-180' : ''"
                             >
-                                <x-filament::icon icon="untitledui-chevron-left-double" class="size-4" />
+                                <x-filament::icon icon="untitledui-chevron-left-double" class="size-4 rtl:rotate-180" />
                             </span>
                         </button>
                     </div>
@@ -84,16 +86,22 @@
                     {{ shopper()->getRenderHook(\Shopper\View\ProductRenderHook::EDIT_TABS_BEFORE) }}
 
                     <nav
-                        :class="collapsed ? 'space-y-1' : 'space-y-6'"
+                        class="flex gap-1 max-md:overflow-x-auto md:block"
+                        :class="collapsed ? 'md:space-y-1' : 'md:space-y-6'"
                         aria-label="{{ __('shopper::pages/products.single') }}"
+                        x-init="
+                            $nextTick(() => {
+                                const current = $el.querySelector('[aria-current=page]')
+                                if (current) $el.scrollLeft = current.offsetLeft - $el.offsetLeft
+                            })
+                        "
                     >
                         @foreach ($groups as $group)
-                            <div>
+                            <div class="shrink-0">
                                 @if ($group['label'])
                                     <p
-                                        x-show="! collapsed"
-                                        x-cloak
-                                        class="text-sh-fg-muted px-3 text-xs font-semibold tracking-wider uppercase"
+                                        class="text-sh-fg-muted px-3 text-xs font-semibold tracking-wider uppercase max-md:hidden"
+                                        :class="collapsed && 'md:hidden'"
                                     >
                                         {{ $group['label'] }}
                                     </p>
@@ -101,8 +109,8 @@
 
                                 <ul
                                     role="list"
-                                    class="space-y-0.5"
-                                    :class="! collapsed && @js((bool) $group['label']) ? 'mt-2' : ''"
+                                    class="flex gap-1 md:block md:space-y-0.5"
+                                    :class="! collapsed && @js((bool) $group['label']) ? 'md:mt-2' : ''"
                                 >
                                     @foreach ($group['items'] as $section)
                                         @php
@@ -120,19 +128,19 @@
                                             $isActive = $sectionSegment === $currentSegment;
                                         @endphp
 
-                                        <li x-bind:class="! collapsed ? '' : 'flex flex-col items-center'">
+                                        <li x-bind:class="collapsed && 'md:flex md:flex-col md:items-center'">
                                             <a
                                                 href="{{ $url }}"
                                                 wire:navigate
                                                 @class([
-                                                    'group items-center gap-x-3 rounded-lg text-sm font-medium transition',
+                                                    'group flex items-center gap-x-3 rounded-lg px-3 py-2 text-sm font-medium whitespace-nowrap transition max-md:min-h-11',
                                                     'bg-sh-sidebar-hover text-sh-fg' => $isActive,
                                                     'text-sh-fg-secondary hover:bg-sh-sidebar-hover hover:text-sh-fg' => ! $isActive,
                                                 ])
-                                                :class="collapsed ? 'inline-flex justify-center p-2' : 'flex px-3 py-2'"
+                                                :class="collapsed && 'md:inline-flex md:justify-center md:p-2'"
                                                 x-tooltip="{
                                                     content: @js($section->name()),
-                                                    placement: 'right',
+                                                    placement: document.dir === 'rtl' ? 'left' : 'right',
                                                     theme: $store.theme,
                                                     onShow: () => collapsed,
                                                 }"
@@ -143,7 +151,7 @@
                                                     @class(['size-5 shrink-0', 'text-sh-fg' => $isActive, 'text-sh-fg-muted group-hover:text-sh-fg-secondary' => ! $isActive])
                                                 />
 
-                                                <span x-show="! collapsed" x-cloak class="truncate">
+                                                <span class="truncate" :class="collapsed && 'md:hidden'">
                                                     {{ $section->name() }}
                                                 </span>
                                             </a>

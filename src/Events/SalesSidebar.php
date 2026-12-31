@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace Shopper\Events;
 
+use Illuminate\Database\Eloquent\Builder;
 use Shopper\Core\Enum\OrderStatus;
+use Shopper\Core\Enum\PaymentStatus;
 use Shopper\Core\Models\Order;
 use Shopper\Feature;
 use Shopper\Sidebar\AbstractAdminSidebar;
@@ -16,7 +18,11 @@ final class SalesSidebar extends AbstractAdminSidebar
 {
     public function extendWith(Menu $menu): Menu
     {
-        $count = Order::query()->where('status', OrderStatus::New)->count();
+        $count = Order::query()
+            ->where('status', OrderStatus::New)
+            ->where('payment_status', '<>', PaymentStatus::Refunded)
+            ->whereNot(fn (Builder $query): Builder => $query->unpaidOnline())
+            ->count();
 
         $menu->group(__('shopper::layout.sidebar.sales'), function (Group $group) use ($count): void {
             $group->weight(3);
@@ -47,6 +53,13 @@ final class SalesSidebar extends AbstractAdminSidebar
                     $item->setAuthorized($this->user->hasPermissionTo('orders.browse'));
                     $item->useSpa();
                     $item->route('shopper.orders.abandoned-carts');
+                });
+
+                $item->item(__('shopper::pages/orders.refunds.title'), function (Item $item): void {
+                    $item->weight(3);
+                    $item->setAuthorized($this->user->hasPermissionTo('orders.browse'));
+                    $item->useSpa();
+                    $item->route('shopper.orders.refunds');
                 });
             });
 

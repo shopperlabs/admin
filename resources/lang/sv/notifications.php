@@ -26,8 +26,6 @@ return [
         'password' => 'Detta lösenord matchar inte våra uppgifter.',
     ],
 
-    'analytics' => 'Analyskonfigurationerna har uppdaterats',
-
     'store_info' => 'Butiksinformationen har uppdaterats',
 
     'inventory' => [
@@ -94,10 +92,15 @@ return [
     ],
 
     'database' => [
+        'view_product' => 'Visa produkt',
         'view_products' => 'Visa produkter',
         'product_import' => [
             'title' => 'Produktimport slutförd',
             'body' => ':imported produkter importerade, :failed misslyckades.',
+        ],
+        'low_stock' => [
+            'title' => 'Lågt lager',
+            'body' => ':product: :stock kvar, med ett säkerhetslager på :threshold.',
         ],
         'open' => 'Öppna aviseringar',
         'view_order' => 'Visa order',

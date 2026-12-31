@@ -45,7 +45,7 @@ return [
     'customer_orders' => 'il a déjà passé :number commande(s)',
     'customer_infos' => 'Informations du client',
     'customer_infos_empty' => 'Aucune informations disponible à propos de ce client',
-    'no_customer' => 'Customer not available',
+    'no_customer' => 'Client inconnu',
 
     'modals' => [
         'archived_number' => 'Archivé la commande :number',
@@ -61,7 +61,7 @@ return [
         'complete_heading' => 'Terminer la commande :number',
         'complete_notice' => 'La commande sera marquée comme terminée.',
         'refund_heading' => 'Rembourser la commande :number',
-        'refund_notice' => 'Le montant est rendu au client via le moyen de paiement de la commande. Un paiement manuel est enregistré comme remboursé et doit être rendu en dehors de Shopper. Cette action est irréversible.',
+        'refund_notice' => 'Le montant est rendu au client via le moyen de paiement de la commande. Un paiement manuel est enregistré comme remboursé et doit être rendu en dehors de Shopper. Les articles pas encore expédiés restent réservés tant que la commande n\'est pas annulée. Cette action est irréversible.',
     ],
 
     'shipment' => [
@@ -105,6 +105,12 @@ return [
         'billing_address' => 'Adresse de facturation',
         'empty' => 'Aucun panier abandonné',
         'empty_description' => "Il n'y a aucun panier abandonné pour le moment.",
+    ],
+
+    'refunds' => [
+        'title' => 'Remboursements',
+        'empty' => 'Aucun remboursement',
+        'empty_description' => 'Les remboursements effectués depuis une commande apparaissent ici.',
     ],
 
     'notifications' => [

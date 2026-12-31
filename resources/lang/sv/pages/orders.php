@@ -61,7 +61,7 @@ return [
         'complete_heading' => 'Slutför order :number',
         'complete_notice' => 'Ordern markeras som slutförd.',
         'refund_heading' => 'Återbetala order :number',
-        'refund_notice' => 'Beloppet betalas tillbaka till kunden via orderns betalningsmetod. En manuell betalning registreras som återbetald och måste betalas tillbaka utanför Shopper. Åtgärden kan inte ångras.',
+        'refund_notice' => 'Beloppet betalas tillbaka till kunden via orderns betalningsmetod. En manuell betalning registreras som återbetald och måste betalas tillbaka utanför Shopper. Artiklar som ännu inte skickats förblir reserverade tills ordern avbryts. Åtgärden kan inte ångras.',
     ],
 
     'shipment' => [
@@ -105,6 +105,12 @@ return [
         'billing_address' => 'Faktureringsadress',
         'empty' => 'Inga övergivna varukorgar',
         'empty_description' => 'Det finns inga övergivna varukorgar för närvarande.',
+    ],
+
+    'refunds' => [
+        'title' => 'Återbetalningar',
+        'empty' => 'Inga återbetalningar ännu',
+        'empty_description' => 'Återbetalningar som görs från en order visas här.',
     ],
 
     'notifications' => [

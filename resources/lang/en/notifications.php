@@ -26,8 +26,6 @@ return [
         'password' => 'This password does not match our records.',
     ],
 
-    'analytics' => 'Your analytics configurations have been correctly updated',
-
     'store_info' => 'Shop informations have been successfully updated',
 
     'inventory' => [
@@ -94,10 +92,15 @@ return [
     ],
 
     'database' => [
+        'view_product' => 'View product',
         'view_products' => 'View products',
         'product_import' => [
             'title' => 'Product import finished',
             'body' => ':imported products imported, :failed failed.',
+        ],
+        'low_stock' => [
+            'title' => 'Low stock',
+            'body' => ':product: :stock left, for a safety stock of :threshold.',
         ],
         'open' => 'Open notifications',
         'view_order' => 'View order',

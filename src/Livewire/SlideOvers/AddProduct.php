@@ -90,6 +90,7 @@ class AddProduct extends SlideOverComponent implements HasActions, HasSchemas
                         ->icon(Untitledui::Dataflow04)
                         ->schema([
                             RadioDeck::make('type')
+                                ->label(__('shopper::forms.label.type'))
                                 ->options(ProductType::options())
                                 ->descriptions([
                                     ProductType::Virtual->value => __('shopper-core::enum/product.virtual_description'),
@@ -146,7 +147,7 @@ class AddProduct extends SlideOverComponent implements HasActions, HasSchemas
                                     DateTimePicker::make('published_at')
                                         ->label(__('shopper::forms.label.availability'))
                                         ->native(false)
-                                        ->minDate(now()->subHour())
+                                        ->minDate(today())
                                         ->helperText(__('shopper::pages/products.availability_description'))
                                         ->required(),
                                 ]),

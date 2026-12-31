@@ -9,14 +9,14 @@
         ></div>
     @endif
 
-    <div class="bg-sh-surface sticky top-0 z-10 pt-8 backdrop-blur-lg">
+    <div class="bg-sh-surface top-0 z-10 pt-8 backdrop-blur-lg md:sticky">
         <x-shopper::container class="border-sh-border space-y-2 border-b pb-5">
             <div class="justify-between space-y-3 lg:flex lg:items-center lg:space-y-0">
                 <div class="min-w-0 gap-3 sm:flex sm:items-center">
-                    <h3 class="font-heading text-sh-fg text-2xl font-bold uppercase sm:truncate sm:text-3xl">
+                    <h3 class="font-heading text-sh-fg text-2xl font-bold uppercase sm:shrink-0 sm:text-3xl">
                         {{ $order->number }}
                     </h3>
-                    <div class="mt-3 flex items-center gap-2 sm:mt-0">
+                    <div class="mt-3 flex flex-wrap items-center gap-2 sm:mt-0">
                         <x-filament::badge
                             size="md"
                             :color="$order->status->getColor()"
@@ -40,39 +40,44 @@
                         </x-filament::badge>
                     </div>
                 </div>
-                <div class="flex items-center gap-3">
+                <div class="flex flex-wrap items-center gap-3">
                     @if ($this->refundPaymentAction->isVisible())
                         {{ $this->refundPaymentAction }}
                     @endif
 
                     @if (! $order->isCompleted())
-                        @if ($this->capturePaymentAction->isVisible() || $this->archiveAction->isVisible())
-                            <div class="hidden sm:flex sm:items-center sm:gap-3">
-                                @if ($this->capturePaymentAction->isVisible())
-                                    {{ $this->capturePaymentAction }}
-                                @endif
-
-                                @if ($this->archiveAction->isVisible())
-                                    {{ $this->archiveAction }}
-                                @endif
-                            </div>
+                        @if ($this->capturePaymentAction->isVisible())
+                            {{ $this->capturePaymentAction }}
                         @endif
 
-                        <x-filament-actions::group
-                            :actions="[
-                                $this->startProcessingAction,
-                                $this->markPaidAction,
-                                $this->markCompleteAction,
-                                $this->cancelOrderAction,
-                            ]"
-                            :label="__('shopper::forms.actions.more_actions')"
-                            icon="untitledui-chevron-selector-vertical"
-                            color="gray"
-                            size="md"
-                            dropdown-width="sh-dropdown-width"
-                            dropdown-placement="bottom-start"
-                            :button="true"
-                        />
+                        @if ($this->archiveAction->isVisible())
+                            {{ $this->archiveAction }}
+                        @endif
+
+                        @php
+                            $moreActions = array_filter(
+                                [
+                                    $this->startProcessingAction,
+                                    $this->markPaidAction,
+                                    $this->markCompleteAction,
+                                    $this->cancelOrderAction,
+                                ],
+                                fn (\Filament\Actions\Action $action): bool => $action->isVisible(),
+                            );
+                        @endphp
+
+                        @if ($moreActions)
+                            <x-filament-actions::group
+                                :actions="$moreActions"
+                                :label="__('shopper::forms.actions.more_actions')"
+                                icon="untitledui-chevron-selector-vertical"
+                                color="gray"
+                                size="md"
+                                dropdown-width="sh-dropdown-width"
+                                dropdown-placement="bottom-start"
+                                :button="true"
+                            />
+                        @endif
                     @endif
 
                     <span class="relative z-0 inline-flex">
@@ -80,27 +85,35 @@
                             @if($prevOrder) wire:click="goToOrder({{ $prevOrder->id }})" @endif
                             type="button"
                             @class([
-                                'focus:shadow-outline-primary focus:border-primary-300 border-sh-border text-sh-fg-muted hover:text-sh-fg relative inline-flex items-center rounded-l-lg border px-2 py-2 text-sm font-medium transition duration-150 ease-in-out focus:z-10 focus:outline-none',
+                                'focus:shadow-outline-primary focus:border-primary-300 border-sh-border text-sh-fg-muted hover:text-sh-fg relative inline-flex items-center rounded-s-lg border px-2 py-2 text-sm font-medium transition duration-150 ease-in-out focus:z-10 focus:outline-none',
                                 'bg-sh-muted disabled:cursor-not-allowed disabled:opacity-50' => ! $prevOrder,
                                 'bg-sh-surface' => $prevOrder,
                             ])
                             aria-label="{{ __('shopper::words.previous_order') }}"
                             @if(! $prevOrder) disabled @endif
                         >
-                            <x-untitledui-chevron-left class="size-5" stroke-width="1.5" aria-hidden="true" />
+                            <x-untitledui-chevron-left
+                                class="size-5 rtl:rotate-180"
+                                stroke-width="1.5"
+                                aria-hidden="true"
+                            />
                         </button>
                         <button
                             @if($nextOrder) wire:click="goToOrder({{ $nextOrder->id }})" @endif
                             type="button"
                             @class([
-                                'focus:shadow-outline-primary focus:border-primary-300 border-sh-border text-sh-fg-muted hover:text-sh-fg relative -ml-px inline-flex items-center rounded-r-lg border px-2 py-2 text-sm font-medium transition duration-150 ease-in-out focus:z-10 focus:outline-none',
+                                'focus:shadow-outline-primary focus:border-primary-300 border-sh-border text-sh-fg-muted hover:text-sh-fg relative -ms-px inline-flex items-center rounded-e-lg border px-2 py-2 text-sm font-medium transition duration-150 ease-in-out focus:z-10 focus:outline-none',
                                 'bg-sh-muted disabled:cursor-not-allowed disabled:opacity-50' => ! $nextOrder,
                                 'bg-sh-surface' => $nextOrder,
                             ])
                             aria-label="{{ __('shopper::words.next_order') }}"
                             @if(! $nextOrder) disabled @endif
                         >
-                            <x-untitledui-chevron-right class="size-5" stroke-width="1.5" aria-hidden="true" />
+                            <x-untitledui-chevron-right
+                                class="size-5 rtl:rotate-180"
+                                stroke-width="1.5"
+                                aria-hidden="true"
+                            />
                         </button>
                     </span>
                 </div>
@@ -150,7 +163,7 @@
         {{ shopper()->getRenderHook(\Shopper\View\OrderRenderHook::DETAIL_MAIN_BEFORE) }}
 
         <div class="grid sm:grid-cols-6">
-            <div class="divide-sh-border divide-y pt-2 sm:col-span-4 sm:pr-4 lg:pr-6">
+            <div class="divide-sh-border min-w-0 divide-y pt-2 sm:col-span-4 sm:pe-4 lg:pe-6">
                 <div class="py-4">
                     <livewire:shopper-order-fulfillment :$order />
                 </div>
@@ -164,7 +177,9 @@
                 {{ shopper()->getRenderHook(\Shopper\View\OrderRenderHook::DETAIL_MAIN_AFTER) }}
             </div>
 
-            <div class="border-sh-border border-t py-2 sm:col-span-2 sm:border-t-0 sm:border-l sm:pl-6">
+            <div
+                class="border-sh-border min-w-0 border-t py-2 wrap-anywhere sm:col-span-2 sm:border-s sm:border-t-0 sm:ps-6"
+            >
                 {{ shopper()->getRenderHook(\Shopper\View\OrderRenderHook::DETAIL_SIDEBAR_BEFORE) }}
 
                 <livewire:shopper-order-customer :$order />
